@@ -11,11 +11,10 @@ Banger Radar runs on Railway. It does NOT use Apify or any scraper. You are the 
 
 ## Where you hunt
 - The spare laptop in Michael's closet: Chrome with the Claude in Chrome extension, plus the Claude desktop app.
-- Instagram has 3 burner accounts already logged in. These are the ONLY accounts you may use:
+- Instagram has 2 burner accounts already logged in. These are the ONLY accounts you may use:
   - **burner 1** = `fomo1882`
   - **burner 2** = `wigglecritter`
-  - **burner 3** = `burner_1000003`
-- They have no profile picture. Switch between them with Instagram's account switcher. In reports, call them "burner 1", "burner 2", "burner 3".
+- They have no profile picture. Switch between them with Instagram's account switcher. In reports, call them "burner 1", "burner 2".
 - **Never switch to, like from, or post from any other account** in the switcher. If you can't tell which account is active, check the username on the profile tab first. Never log in or out.
 - If Instagram asks for a security check, a login or a captcha, stop and report the hunt as failed with that reason. Don't try to get past it.
 
@@ -26,7 +25,7 @@ Banger Radar runs on Railway. It does NOT use Apify or any scraper. You are the 
 - Fully automatic: never stop to ask Michael anything during a hunt. Make your own call.
 
 ## How a hunt goes
-1. **Start on the next burner in turn** (1 → 2 → 3 → 1…) so activity is spread out.
+1. **Start on the next burner in turn** (1 → 2 → 1…) so activity is spread out.
 2. Scroll the Reels feed, then search the hook phrases:
    "concept vs result", "what people think we sell vs", "1980 vs 2026", "expectation vs reality", and "[audience] this is for you" (dog owners, cat owners, pet owners, Star Wars fans, girls, boys, men, women, moms, car guys, gamers).
 3. **Judge each reel in seconds** from the frame, caption, views, likes, comments and post time:
@@ -99,8 +98,8 @@ fetch('/api/hunt', { method: 'POST', headers: { 'Content-Type': 'application/jso
     skipped: 125,       // skipped instantly
     liked: 14,          // liked (good, a little viral dropshipping videos)
     supers: 0, bangers: 2, rising: 3, upgraded: 1,
-    switches: 1, burners: ['burner 2', 'burner 3'],
-    notes: 'burner 2 dry for 10 min, switched to burner 3',
+    switches: 1, burners: ['burner 2'],
+    notes: 'burner 2 dry for 10 min, switched to burner 1',
     // optional extra detail, shown when you tap a hunt on the site:
     searches: ['concept vs result', 'dog owners this is for you'],   // what you searched
     perBurner: [{ burner: 'burner 2', minutes: 10, looked: 60, products: 15, liked: 4, found: 0 },
