@@ -264,6 +264,7 @@ footer{color:var(--faint);font-size:12px;text-align:center;padding:0 0 30px}
           <option value="views">Most views</option>
           <option value="comments">Most comments</option>
           <option value="posted">Newest posted</option>
+          <option value="page">Newest page</option>
         </select>
       </div>
     </div>
@@ -459,10 +460,22 @@ function render() {
   let list = D.finds.filter(VIEWS[view][1]).filter(f => (niche === 'all' || f.niche === niche) &&
     (!q || [f.product, f.niche, f.audience, f.hook, f.handle, f.caption, f.query].join(' ').toLowerCase().includes(q)));
   const S = new Map(list.map(f => [f.id, stats(f)]));
+  // When each @page started posting: the date a hunt recorded for the page (pageStartedAt),
+  // otherwise the oldest video of theirs on the site. Newest pages sort first.
+  const PAGE = {};
+  for (const f of D.finds) {
+    const h = (f.handle || '').toLowerCase(); if (!h) continue;
+    const t = new Date(f.pageStartedAt || f.postedAt || f.foundAt).getTime();
+    if (!isFinite(t)) continue;
+    const known = !!f.pageStartedAt, cur = PAGE[h];
+    if (!cur || (known && !cur.known) || (known === cur.known && t < cur.t)) PAGE[h] = { t, known };
+  }
+  const pageT = f => (PAGE[(f.handle || '').toLowerCase()] || { t: 0 }).t;
   list.sort({
     found: (a, b) => new Date(b.foundAt) - new Date(a.foundAt), score: (a, b) => b.score - a.score,
     vph: (a, b) => S.get(b.id).vph - S.get(a.id).vph, views: (a, b) => b.views - a.views,
-    comments: (a, b) => b.comments - a.comments, posted: (a, b) => S.get(a.id).hours - S.get(b.id).hours
+    comments: (a, b) => b.comments - a.comments, posted: (a, b) => S.get(a.id).hours - S.get(b.id).hours,
+    page: (a, b) => pageT(b) - pageT(a) || new Date(b.foundAt) - new Date(a.foundAt)
   }[sort]);
   $('#grid').innerHTML = list.length ? list.map(f => card(f, S.get(f.id))).join('') : emptyState();
 }
