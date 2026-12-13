@@ -59,6 +59,7 @@ function upsert(raw, now) {
     caption: str(raw.caption, 600) || old?.caption || '',
     handle: str(raw.handle, 60).replace(/^@/, '') || old?.handle || '',
     postedAt: iso(raw.postedAt) || old?.postedAt || null,
+    pageStartedAt: iso(raw.pageStartedAt) || old?.pageStartedAt || null, // when the @page started posting (for the Newest page sort)
     views: num(raw.views) || old?.views || 0,
     likes: num(raw.likes) || old?.likes || 0,
     comments: num(raw.comments) || old?.comments || 0,
